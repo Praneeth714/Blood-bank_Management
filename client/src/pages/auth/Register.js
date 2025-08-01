@@ -158,50 +158,40 @@ const Register = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center relative overflow-hidden py-12">
-      {/* Background Effects */}
-      <div className="absolute inset-0 bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900"></div>
-      <div className="absolute inset-0 opacity-50">
-        <div className="absolute inset-0" style={{
-          backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`
-        }}></div>
-      </div>
-      
-      <div className="relative z-10 max-w-4xl w-full px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 py-12">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-8">
           <div className="relative mx-auto mb-8">
-            <div className="w-20 h-20 bg-gradient-to-r from-pink-500 via-purple-500 to-violet-500 rounded-3xl flex items-center justify-center shadow-2xl">
+            <div className="w-20 h-20 bg-gradient-to-r from-blue-600 to-indigo-600 rounded-3xl flex items-center justify-center shadow-xl">
               <BeakerIcon className="w-10 h-10 text-white" />
             </div>
-            <div className="absolute -top-2 -right-2 w-8 h-8 bg-gradient-to-r from-yellow-400 to-orange-500 rounded-full flex items-center justify-center">
+            <div className="absolute -top-2 -right-2 w-8 h-8 bg-yellow-400 rounded-full flex items-center justify-center">
               <SparklesIcon className="w-4 h-4 text-white" />
             </div>
           </div>
           
-          <h2 className="text-4xl font-bold mb-2">
-            <span className="bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent">
-              Join LifeFlow
-            </span>
+          <h2 className="text-4xl font-bold mb-2 text-gray-900">
+            Join BloodFlow
           </h2>
-          <p className="text-gray-300 text-lg">
+          <p className="text-gray-600 text-lg">
             Create your account and start making a difference
           </p>
-          <p className="mt-4 text-sm text-gray-400">
+          <p className="mt-4 text-sm text-gray-500">
             Already have an account?{' '}
             <Link
               to="/login"
-              className="font-semibold text-pink-400 hover:text-pink-300 transition-colors"
+              className="font-semibold text-blue-600 hover:text-blue-500 transition-colors"
             >
               Sign in here
             </Link>
           </p>
         </div>
 
-        <div className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-8 shadow-2xl">
+        <div className="bg-white rounded-3xl p-8 shadow-xl">
           <form onSubmit={handleSubmit} className="space-y-8">
             {/* Role Selection */}
             <div>
-              <label className="block text-sm font-semibold text-gray-300 mb-4">
+              <label className="block text-sm font-semibold text-gray-700 mb-4">
                 I want to register as:
               </label>
               <div className="grid grid-cols-2 gap-4">
@@ -216,21 +206,21 @@ const Register = () => {
                   />
                   <div className={`p-6 border-2 rounded-2xl cursor-pointer transition-all duration-300 ${
                     formData.role === 'donor'
-                      ? 'border-pink-500 bg-pink-500/10 shadow-lg'
-                      : 'border-white/20 hover:border-white/40 bg-white/5'
+                      ? 'border-blue-500 bg-blue-50 shadow-lg'
+                      : 'border-gray-200 hover:border-gray-300 bg-gray-50'
                   }`}>
                     <div className="text-center">
                       <div className="flex justify-center mb-3">
                         <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${
                           formData.role === 'donor' 
-                            ? 'bg-pink-500/20' 
-                            : 'bg-white/10'
+                            ? 'bg-blue-100' 
+                            : 'bg-gray-100'
                         }`}>
-                          <HeartIcon className="w-6 h-6 text-pink-400" />
+                          <HeartIcon className="w-6 h-6 text-blue-600" />
                         </div>
                       </div>
-                      <div className="text-lg font-semibold text-white">Donor</div>
-                      <div className="text-sm text-gray-400">I want to donate blood</div>
+                      <div className="text-lg font-semibold text-gray-900">Donor</div>
+                      <div className="text-sm text-gray-600">I want to donate blood</div>
                     </div>
                   </div>
                 </label>
@@ -246,21 +236,21 @@ const Register = () => {
                   />
                   <div className={`p-6 border-2 rounded-2xl cursor-pointer transition-all duration-300 ${
                     formData.role === 'recipient'
-                      ? 'border-pink-500 bg-pink-500/10 shadow-lg'
-                      : 'border-white/20 hover:border-white/40 bg-white/5'
+                      ? 'border-blue-500 bg-blue-50 shadow-lg'
+                      : 'border-gray-200 hover:border-gray-300 bg-gray-50'
                   }`}>
                     <div className="text-center">
                       <div className="flex justify-center mb-3">
                         <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${
                           formData.role === 'recipient' 
-                            ? 'bg-pink-500/20' 
-                            : 'bg-white/10'
+                            ? 'bg-blue-100' 
+                            : 'bg-gray-100'
                         }`}>
-                          <UserGroupIcon className="w-6 h-6 text-pink-400" />
+                          <UserGroupIcon className="w-6 h-6 text-blue-600" />
                         </div>
                       </div>
-                      <div className="text-lg font-semibold text-white">Recipient</div>
-                      <div className="text-sm text-gray-400">I need to request blood</div>
+                      <div className="text-lg font-semibold text-gray-900">Recipient</div>
+                      <div className="text-sm text-gray-600">I need to request blood</div>
                     </div>
                   </div>
                 </label>
@@ -269,10 +259,10 @@ const Register = () => {
 
             {/* Personal Information */}
             <div className="space-y-6">
-              <h3 className="text-xl font-semibold text-white mb-4">Personal Information</h3>
+              <h3 className="text-xl font-semibold text-gray-900 mb-4">Personal Information</h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
-                  <label htmlFor="firstName" className="block text-sm font-semibold text-gray-300 mb-2">
+                  <label htmlFor="firstName" className="block text-sm font-semibold text-gray-700 mb-2">
                     First Name
                   </label>
                   <input
@@ -284,11 +274,11 @@ const Register = () => {
                     className={`input-field ${errors.firstName ? 'border-red-400 focus:ring-red-400' : ''}`}
                     placeholder="Enter first name"
                   />
-                  {errors.firstName && <p className="mt-2 text-sm text-red-400">{errors.firstName}</p>}
+                  {errors.firstName && <p className="mt-2 text-sm text-red-600">{errors.firstName}</p>}
                 </div>
 
                 <div>
-                  <label htmlFor="lastName" className="block text-sm font-semibold text-gray-300 mb-2">
+                  <label htmlFor="lastName" className="block text-sm font-semibold text-gray-700 mb-2">
                     Last Name
                   </label>
                   <input
@@ -300,11 +290,11 @@ const Register = () => {
                     className={`input-field ${errors.lastName ? 'border-red-400 focus:ring-red-400' : ''}`}
                     placeholder="Enter last name"
                   />
-                  {errors.lastName && <p className="mt-2 text-sm text-red-400">{errors.lastName}</p>}
+                  {errors.lastName && <p className="mt-2 text-sm text-red-600">{errors.lastName}</p>}
                 </div>
 
                 <div>
-                  <label htmlFor="email" className="block text-sm font-semibold text-gray-300 mb-2">
+                  <label htmlFor="email" className="block text-sm font-semibold text-gray-700 mb-2">
                     Email
                   </label>
                   <input
@@ -316,11 +306,11 @@ const Register = () => {
                     className={`input-field ${errors.email ? 'border-red-400 focus:ring-red-400' : ''}`}
                     placeholder="Enter email address"
                   />
-                  {errors.email && <p className="mt-2 text-sm text-red-400">{errors.email}</p>}
+                  {errors.email && <p className="mt-2 text-sm text-red-600">{errors.email}</p>}
                 </div>
 
                 <div>
-                  <label htmlFor="phone" className="block text-sm font-semibold text-gray-300 mb-2">
+                  <label htmlFor="phone" className="block text-sm font-semibold text-gray-700 mb-2">
                     Phone Number
                   </label>
                   <input
@@ -332,11 +322,11 @@ const Register = () => {
                     className={`input-field ${errors.phone ? 'border-red-400 focus:ring-red-400' : ''}`}
                     placeholder="Enter phone number"
                   />
-                  {errors.phone && <p className="mt-2 text-sm text-red-400">{errors.phone}</p>}
+                  {errors.phone && <p className="mt-2 text-sm text-red-600">{errors.phone}</p>}
                 </div>
 
                 <div>
-                  <label htmlFor="dateOfBirth" className="block text-sm font-semibold text-gray-300 mb-2">
+                  <label htmlFor="dateOfBirth" className="block text-sm font-semibold text-gray-700 mb-2">
                     Date of Birth
                   </label>
                   <input
@@ -347,12 +337,12 @@ const Register = () => {
                     onChange={handleChange}
                     className={`input-field ${errors.dateOfBirth ? 'border-red-400 focus:ring-red-400' : ''}`}
                   />
-                  {errors.dateOfBirth && <p className="mt-2 text-sm text-red-400">{errors.dateOfBirth}</p>}
+                  {errors.dateOfBirth && <p className="mt-2 text-sm text-red-600">{errors.dateOfBirth}</p>}
                 </div>
 
                 {formData.role === 'donor' && (
                   <div>
-                    <label htmlFor="bloodType" className="block text-sm font-semibold text-gray-300 mb-2">
+                    <label htmlFor="bloodType" className="block text-sm font-semibold text-gray-700 mb-2">
                       Blood Type
                     </label>
                     <select
@@ -367,7 +357,7 @@ const Register = () => {
                         <option key={type} value={type}>{type}</option>
                       ))}
                     </select>
-                    {errors.bloodType && <p className="mt-2 text-sm text-red-400">{errors.bloodType}</p>}
+                    {errors.bloodType && <p className="mt-2 text-sm text-red-600">{errors.bloodType}</p>}
                   </div>
                 )}
               </div>
@@ -375,10 +365,10 @@ const Register = () => {
 
             {/* Address Information */}
             <div className="space-y-6">
-              <h3 className="text-xl font-semibold text-white mb-4">Address Information</h3>
+              <h3 className="text-xl font-semibold text-gray-900 mb-4">Address Information</h3>
               <div className="space-y-4">
                 <div>
-                  <label htmlFor="street" className="block text-sm font-semibold text-gray-300 mb-2">
+                  <label htmlFor="street" className="block text-sm font-semibold text-gray-700 mb-2">
                     Street Address
                   </label>
                   <input
@@ -390,12 +380,12 @@ const Register = () => {
                     className={`input-field ${errors['address.street'] ? 'border-red-400 focus:ring-red-400' : ''}`}
                     placeholder="Enter street address"
                   />
-                  {errors['address.street'] && <p className="mt-2 text-sm text-red-400">{errors['address.street']}</p>}
+                  {errors['address.street'] && <p className="mt-2 text-sm text-red-600">{errors['address.street']}</p>}
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                   <div>
-                    <label htmlFor="city" className="block text-sm font-semibold text-gray-300 mb-2">
+                    <label htmlFor="city" className="block text-sm font-semibold text-gray-700 mb-2">
                       City
                     </label>
                     <input
@@ -407,11 +397,11 @@ const Register = () => {
                       className={`input-field ${errors['address.city'] ? 'border-red-400 focus:ring-red-400' : ''}`}
                       placeholder="Enter city"
                     />
-                    {errors['address.city'] && <p className="mt-2 text-sm text-red-400">{errors['address.city']}</p>}
+                    {errors['address.city'] && <p className="mt-2 text-sm text-red-600">{errors['address.city']}</p>}
                   </div>
 
                   <div>
-                    <label htmlFor="state" className="block text-sm font-semibold text-gray-300 mb-2">
+                    <label htmlFor="state" className="block text-sm font-semibold text-gray-700 mb-2">
                       State
                     </label>
                     <input
@@ -423,11 +413,11 @@ const Register = () => {
                       className={`input-field ${errors['address.state'] ? 'border-red-400 focus:ring-red-400' : ''}`}
                       placeholder="Enter state"
                     />
-                    {errors['address.state'] && <p className="mt-2 text-sm text-red-400">{errors['address.state']}</p>}
+                    {errors['address.state'] && <p className="mt-2 text-sm text-red-600">{errors['address.state']}</p>}
                   </div>
 
                   <div>
-                    <label htmlFor="zipCode" className="block text-sm font-semibold text-gray-300 mb-2">
+                    <label htmlFor="zipCode" className="block text-sm font-semibold text-gray-700 mb-2">
                       ZIP Code
                     </label>
                     <input
@@ -439,7 +429,7 @@ const Register = () => {
                       className={`input-field ${errors['address.zipCode'] ? 'border-red-400 focus:ring-red-400' : ''}`}
                       placeholder="Enter ZIP code"
                     />
-                    {errors['address.zipCode'] && <p className="mt-2 text-sm text-red-400">{errors['address.zipCode']}</p>}
+                    {errors['address.zipCode'] && <p className="mt-2 text-sm text-red-600">{errors['address.zipCode']}</p>}
                   </div>
                 </div>
               </div>
@@ -447,10 +437,10 @@ const Register = () => {
 
             {/* Password */}
             <div className="space-y-6">
-              <h3 className="text-xl font-semibold text-white mb-4">Security</h3>
+              <h3 className="text-xl font-semibold text-gray-900 mb-4">Security</h3>
               <div className="space-y-4">
                 <div>
-                  <label htmlFor="password" className="block text-sm font-semibold text-gray-300 mb-2">
+                  <label htmlFor="password" className="block text-sm font-semibold text-gray-700 mb-2">
                     Password
                   </label>
                   <div className="relative">
@@ -465,7 +455,7 @@ const Register = () => {
                     />
                     <button
                       type="button"
-                      className="absolute inset-y-0 right-0 pr-4 flex items-center text-gray-400 hover:text-gray-300 transition-colors"
+                      className="absolute inset-y-0 right-0 pr-4 flex items-center text-gray-400 hover:text-gray-600 transition-colors"
                       onClick={() => setShowPassword(!showPassword)}
                     >
                       {showPassword ? (
@@ -475,11 +465,11 @@ const Register = () => {
                       )}
                     </button>
                   </div>
-                  {errors.password && <p className="mt-2 text-sm text-red-400">{errors.password}</p>}
+                  {errors.password && <p className="mt-2 text-sm text-red-600">{errors.password}</p>}
                 </div>
 
                 <div>
-                  <label htmlFor="confirmPassword" className="block text-sm font-semibold text-gray-300 mb-2">
+                  <label htmlFor="confirmPassword" className="block text-sm font-semibold text-gray-700 mb-2">
                     Confirm Password
                   </label>
                   <div className="relative">
@@ -494,7 +484,7 @@ const Register = () => {
                     />
                     <button
                       type="button"
-                      className="absolute inset-y-0 right-0 pr-4 flex items-center text-gray-400 hover:text-gray-300 transition-colors"
+                      className="absolute inset-y-0 right-0 pr-4 flex items-center text-gray-400 hover:text-gray-600 transition-colors"
                       onClick={() => setShowConfirmPassword(!showConfirmPassword)}
                     >
                       {showConfirmPassword ? (
@@ -504,7 +494,7 @@ const Register = () => {
                       )}
                     </button>
                   </div>
-                  {errors.confirmPassword && <p className="mt-2 text-sm text-red-400">{errors.confirmPassword}</p>}
+                  {errors.confirmPassword && <p className="mt-2 text-sm text-red-600">{errors.confirmPassword}</p>}
                 </div>
               </div>
             </div>
@@ -512,7 +502,7 @@ const Register = () => {
             <div className="flex items-center justify-between pt-6">
               <Link
                 to="/"
-                className="font-semibold text-pink-400 hover:text-pink-300 transition-colors"
+                className="font-semibold text-blue-600 hover:text-blue-500 transition-colors"
               >
                 ← Back to Home
               </Link>
@@ -520,7 +510,7 @@ const Register = () => {
               <button
                 type="submit"
                 disabled={loading}
-                className="group relative inline-flex items-center justify-center px-8 py-4 text-lg font-semibold bg-gradient-to-r from-pink-500 to-violet-500 text-white rounded-2xl shadow-2xl hover:shadow-pink-500/25 transition-all duration-300 transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
+                className="group relative inline-flex items-center justify-center px-8 py-4 text-lg font-semibold bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
               >
                 {loading ? (
                   <LoadingSpinner size="sm" />

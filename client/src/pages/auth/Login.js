@@ -70,50 +70,40 @@ const Login = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center relative overflow-hidden">
-      {/* Background Effects */}
-      <div className="absolute inset-0 bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900"></div>
-      <div className="absolute inset-0 opacity-50">
-        <div className="absolute inset-0" style={{
-          backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`
-        }}></div>
-      </div>
-      
-      <div className="relative z-10 max-w-md w-full space-y-8 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50">
+      <div className="max-w-md w-full space-y-8 px-4 sm:px-6 lg:px-8">
         <div className="text-center">
           <div className="relative mx-auto mb-8">
-            <div className="w-20 h-20 bg-gradient-to-r from-pink-500 via-purple-500 to-violet-500 rounded-3xl flex items-center justify-center shadow-2xl">
+            <div className="w-20 h-20 bg-gradient-to-r from-blue-600 to-indigo-600 rounded-3xl flex items-center justify-center shadow-xl">
               <BeakerIcon className="w-10 h-10 text-white" />
             </div>
-            <div className="absolute -top-2 -right-2 w-8 h-8 bg-gradient-to-r from-yellow-400 to-orange-500 rounded-full flex items-center justify-center">
+            <div className="absolute -top-2 -right-2 w-8 h-8 bg-yellow-400 rounded-full flex items-center justify-center">
               <SparklesIcon className="w-4 h-4 text-white" />
             </div>
           </div>
           
-          <h2 className="text-4xl font-bold mb-2">
-            <span className="bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent">
-              Welcome Back
-            </span>
+          <h2 className="text-4xl font-bold mb-2 text-gray-900">
+            Welcome Back
           </h2>
-          <p className="text-gray-300 text-lg">
-            Sign in to your LifeFlow account
+          <p className="text-gray-600 text-lg">
+            Sign in to your BloodFlow account
           </p>
-          <p className="mt-4 text-sm text-gray-400">
+          <p className="mt-4 text-sm text-gray-500">
             Don't have an account?{' '}
             <Link
               to="/register"
-              className="font-semibold text-pink-400 hover:text-pink-300 transition-colors"
+              className="font-semibold text-blue-600 hover:text-blue-500 transition-colors"
             >
               Create one now
             </Link>
           </p>
         </div>
 
-        <div className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-8 shadow-2xl">
+        <div className="bg-white rounded-3xl p-8 shadow-xl">
           <form className="space-y-6" onSubmit={handleSubmit}>
             <div className="space-y-4">
               <div>
-                <label htmlFor="email" className="block text-sm font-semibold text-gray-300 mb-2">
+                <label htmlFor="email" className="block text-sm font-semibold text-gray-700 mb-2">
                   Email Address
                 </label>
                 <input
@@ -128,12 +118,12 @@ const Login = () => {
                   placeholder="Enter your email"
                 />
                 {errors.email && (
-                  <p className="mt-2 text-sm text-red-400">{errors.email}</p>
+                  <p className="mt-2 text-sm text-red-600">{errors.email}</p>
                 )}
               </div>
 
               <div>
-                <label htmlFor="password" className="block text-sm font-semibold text-gray-300 mb-2">
+                <label htmlFor="password" className="block text-sm font-semibold text-gray-700 mb-2">
                   Password
                 </label>
                 <div className="relative">
@@ -150,7 +140,7 @@ const Login = () => {
                   />
                   <button
                     type="button"
-                    className="absolute inset-y-0 right-0 pr-4 flex items-center text-gray-400 hover:text-gray-300 transition-colors"
+                    className="absolute inset-y-0 right-0 pr-4 flex items-center text-gray-400 hover:text-gray-600 transition-colors"
                     onClick={() => setShowPassword(!showPassword)}
                   >
                     {showPassword ? (
@@ -161,7 +151,7 @@ const Login = () => {
                   </button>
                 </div>
                 {errors.password && (
-                  <p className="mt-2 text-sm text-red-400">{errors.password}</p>
+                  <p className="mt-2 text-sm text-red-600">{errors.password}</p>
                 )}
               </div>
             </div>
@@ -170,7 +160,7 @@ const Login = () => {
               <button
                 type="submit"
                 disabled={loading}
-                className="group relative w-full flex justify-center py-4 px-6 text-lg font-semibold bg-gradient-to-r from-pink-500 to-violet-500 text-white rounded-2xl shadow-2xl hover:shadow-pink-500/25 transition-all duration-300 transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
+                className="group relative w-full flex justify-center py-4 px-6 text-lg font-semibold bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
               >
                 {loading ? (
                   <LoadingSpinner size="sm" />
@@ -183,7 +173,7 @@ const Login = () => {
             <div className="text-center">
               <Link
                 to="/"
-                className="font-semibold text-pink-400 hover:text-pink-300 transition-colors"
+                className="font-semibold text-blue-600 hover:text-blue-500 transition-colors"
               >
                 ← Back to Home
               </Link>
